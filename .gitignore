@@ -1,0 +1,12 @@
+data/users.json
+data/comics/*.json
+uploads/*
+!uploads/.gitkeep
+.mingit/
+mingit.zip
+*.log
+cookies.txt
+*-cookies.txt
+save-test.json
+rate-test.json
+test-upload.png

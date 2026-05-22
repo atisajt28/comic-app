@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Comic.com logo">
+  <rect width="96" height="96" fill="#fff"/>
+  <g transform="translate(48 48)">
+    <path d="M-4-34c13 5 19 17 16 34-12-4-20-16-16-34Z" fill="#35c36b"/>
+    <path d="M-20-24c15 0 27 9 33 27-17 0-28-9-33-27Z" fill="#87dd2d"/>
+    <path d="M-27-10c16-5 31 0 43 15-17 6-32 1-43-15Z" fill="#00a8a8"/>
+    <path d="M-18 12c13-11 29-13 47-6-13 12-29 14-47 6Z" fill="#2068d5"/>
+    <path d="M-2 29c5-15 18-25 37-29-5 17-17 27-37 29Z" fill="#8b35d9"/>
+    <circle cx="25" cy="11" r="9" fill="#cf32d6"/>
+    <path d="M-4 3 24 16-8 38Z" fill="#ff7a1a"/>
+  </g>
+</svg>

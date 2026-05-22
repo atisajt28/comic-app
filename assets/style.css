@@ -1,0 +1,826 @@
+:root {
+    --mint: #d8f6df;
+    --sage: #5f8580;
+    --sage-dark: #537a74;
+    --ink: #202a33;
+    --paper: #ffffff;
+    --soft: #d9d9d9;
+    --shadow: 0 10px 22px rgba(28, 42, 48, 0.24);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: #000;
+    background: var(--mint);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button,
+.ghost-btn,
+.primary-btn,
+.big-pill-btn {
+    border: 0;
+    color: #fff;
+    background: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+
+.topbar {
+    min-height: 128px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 12px 30px;
+    background: var(--sage);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    color: #fff;
+    text-decoration: none;
+    font-size: clamp(48px, 5vw, 92px);
+    font-weight: 900;
+    line-height: 1;
+}
+
+.brand-logo {
+    width: 98px;
+    height: 98px;
+    object-fit: contain;
+    background: #fff;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(28px, 5vw, 82px);
+}
+
+.nav-link {
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 38px;
+    font-size: clamp(28px, 2.5vw, 48px);
+    font-weight: 900;
+    line-height: 1;
+}
+
+.nav-link.active,
+.nav-link:hover,
+.profile-link {
+    background: var(--ink);
+}
+
+.profile-link:not(.active) {
+    background: transparent;
+}
+
+.home-page {
+    min-height: calc(100vh - 128px);
+    display: grid;
+    place-items: center;
+    padding: 72px 6vw;
+}
+
+.welcome-card {
+    width: min(1790px, 100%);
+    min-height: 760px;
+    display: grid;
+    grid-template-columns: 52% 48%;
+    overflow: hidden;
+    border-radius: 36px;
+    background: #fff;
+    box-shadow: var(--shadow);
+}
+
+.welcome-about {
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: 70px;
+    min-height: 760px;
+    padding: 90px 150px 90px 110px;
+    color: #fff;
+    background: var(--ink);
+    clip-path: ellipse(76% 72% at 25% 50%);
+}
+
+.welcome-about h1,
+.welcome-action h2 {
+    margin: 0;
+    font-size: clamp(48px, 5vw, 92px);
+    font-weight: 900;
+}
+
+.welcome-about p {
+    max-width: 650px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: clamp(24px, 1.8vw, 36px);
+    line-height: 1.28;
+}
+
+.welcome-action {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 92px;
+    padding: 80px 88px;
+    text-align: center;
+}
+
+.welcome-action p {
+    max-width: 680px;
+    margin: 0;
+    color: #303942;
+    font-size: clamp(26px, 2vw, 40px);
+    line-height: 1.2;
+}
+
+.big-pill-btn {
+    min-height: 118px;
+    min-width: 420px;
+    border-radius: 58px;
+    padding: 20px 62px;
+    font-size: clamp(42px, 4vw, 86px);
+}
+
+.small-pill {
+    min-height: 88px;
+    min-width: 320px;
+    font-size: 48px;
+}
+
+.auth-page {
+    min-height: calc(100vh - 128px);
+    display: grid;
+    place-items: center;
+    padding: 48px;
+}
+
+.auth-form {
+    width: min(760px, 100%);
+    display: grid;
+    gap: 24px;
+    padding: 48px;
+    border-radius: 30px;
+    background: var(--sage);
+    box-shadow: var(--shadow);
+}
+
+.auth-form h1 {
+    margin: 0;
+    color: #fff;
+    font-size: 58px;
+}
+
+.field {
+    display: grid;
+    gap: 8px;
+}
+
+.field span {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+input,
+textarea {
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    padding: 18px 24px;
+    background: var(--soft);
+    color: #000;
+    font-size: 26px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.error-text,
+.success-text,
+.status-text {
+    margin: 0;
+    font-size: 18px;
+}
+
+.error-text {
+    color: #611;
+    background: #ffe7e7;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.success-text {
+    color: #053b1a;
+    background: #d9ffe6;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.editor-layout {
+    min-height: calc(100vh - 128px);
+    display: grid;
+    grid-template-columns: minmax(420px, 34vw) minmax(0, 1fr);
+    gap: 32px;
+    padding: 14px 0 0;
+}
+
+.design-sidebar {
+    display: grid;
+    align-content: start;
+    gap: 28px;
+    min-height: calc(100vh - 142px);
+    padding: 30px 62px 24px;
+    border-radius: 0 12px 0 0;
+    background: var(--sage);
+}
+
+.comic-title-block input,
+.comic-title-block textarea {
+    font-weight: 900;
+}
+
+.template-block h2,
+.brush-block h2,
+.brush-row strong {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(34px, 2.3vw, 48px);
+    font-weight: 900;
+}
+
+.template-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.template-grid span {
+    aspect-ratio: 1;
+    background: var(--soft);
+}
+
+.brush-block {
+    display: grid;
+    gap: 22px;
+}
+
+.brush-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brush-row button,
+.tool-strip button {
+    width: 78px;
+    height: 72px;
+    border-radius: 0;
+    background: var(--soft);
+    color: #000;
+    font-size: 40px;
+}
+
+.color-chip {
+    width: 78px;
+    height: 72px;
+    display: inline-block;
+    background: #111;
+}
+
+.tool-strip {
+    display: grid;
+    grid-template-columns: 80px 80px 1fr;
+    align-items: center;
+    gap: 28px;
+}
+
+.tool-strip button {
+    border-radius: 34px;
+    outline: 10px solid var(--ink);
+}
+
+.upload-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 72px;
+    color: #fff;
+    font-size: clamp(26px, 1.9vw, 36px);
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.upload-button input {
+    display: none;
+}
+
+.upload-button.drag-over {
+    color: #ffe27a;
+}
+
+.compact-tools {
+    display: grid;
+    gap: 14px;
+}
+
+.inline-field {
+    grid-template-columns: 1fr 130px;
+    align-items: center;
+}
+
+.toolbar-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.primary-btn,
+.ghost-btn {
+    min-height: 52px;
+    border-radius: 28px;
+    padding: 12px 18px;
+    font-size: 22px;
+}
+
+.layers-list {
+    display: grid;
+    gap: 8px;
+    max-height: 180px;
+    overflow: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.layers-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.72);
+    cursor: pointer;
+}
+
+.layers-list li.active {
+    outline: 4px solid var(--ink);
+}
+
+.editor-workspace {
+    padding: 0 32px 18px 0;
+    overflow: auto;
+}
+
+.comic-canvas {
+    position: relative;
+    width: 1100px;
+    height: 720px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.editor-workspace .comic-canvas {
+    width: min(100%, 1320px);
+    height: calc(100vh - 156px);
+    min-height: 720px;
+}
+
+.comic-item {
+    position: absolute;
+    user-select: none;
+    touch-action: none;
+}
+
+.comic-item.selected {
+    box-shadow: 0 0 0 4px #2476d3, 0 0 0 10px rgba(36, 118, 211, 0.2);
+}
+
+.comic-item img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.bubble {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    border: 3px solid #151a20;
+    border-radius: 50%;
+    background: #fff;
+    text-align: center;
+    overflow-wrap: anywhere;
+    line-height: 1.15;
+}
+
+.bubble::after {
+    content: "";
+    position: absolute;
+    right: 20%;
+    bottom: -19px;
+    width: 34px;
+    height: 34px;
+    background: #fff;
+    border-right: 3px solid #151a20;
+    border-bottom: 3px solid #151a20;
+    transform: rotate(38deg);
+}
+
+.shape {
+    width: 100%;
+    height: 100%;
+    border: 3px solid #151a20;
+}
+
+.shape-ellipse {
+    border-radius: 50%;
+}
+
+.resize-handle {
+    position: absolute;
+    right: -9px;
+    bottom: -9px;
+    width: 18px;
+    height: 18px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #2476d3;
+    cursor: nwse-resize;
+}
+
+.discover-page {
+    min-height: calc(100vh - 128px);
+    display: grid;
+    grid-template-columns: minmax(260px, 30vw) 1fr;
+    gap: 34px;
+    padding: 52px;
+}
+
+.discover-list-panel {
+    display: grid;
+    align-content: start;
+    gap: 18px;
+}
+
+.discover-list-panel h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 38px;
+}
+
+.comic-list {
+    display: grid;
+    gap: 16px;
+}
+
+.comic-card {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    min-height: 118px;
+    padding: 18px 24px;
+    border-radius: 18px;
+    background: var(--sage);
+    color: #fff;
+    text-align: left;
+}
+
+.comic-card strong {
+    font-size: 26px;
+    overflow-wrap: anywhere;
+}
+
+.comic-card span,
+.comic-card small {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 18px;
+    line-height: 1.25;
+}
+
+.discover-detail {
+    display: grid;
+    grid-template-columns: minmax(310px, 34%) 1fr;
+    gap: 64px;
+    align-items: start;
+}
+
+.cover-panel {
+    min-height: 660px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.cover-panel img {
+    width: 100%;
+    height: 100%;
+    min-height: 660px;
+    display: block;
+    object-fit: cover;
+}
+
+.cover-placeholder {
+    min-height: 660px;
+    display: grid;
+    place-items: center;
+    padding: 38px;
+    background: linear-gradient(145deg, #fff, #d7ebe8);
+    color: var(--sage);
+    text-align: center;
+    font-size: 54px;
+    font-weight: 900;
+}
+
+.comic-detail-copy {
+    display: grid;
+    gap: 26px;
+    padding-top: 54px;
+}
+
+.comic-detail-copy h1 {
+    margin: 0;
+    font-size: clamp(44px, 4vw, 60px);
+    font-weight: 900;
+}
+
+.viewer-meta,
+.viewer-description {
+    margin: 0;
+    font-size: clamp(24px, 2vw, 36px);
+    line-height: 1.25;
+}
+
+.viewer-meta {
+    color: var(--sage-dark);
+    font-weight: 800;
+}
+
+.rating-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+    color: var(--ink);
+    font-size: 24px;
+}
+
+.stars {
+    display: flex;
+    gap: 4px;
+}
+
+.star {
+    min-width: 42px;
+    background: transparent;
+    color: #9ca7b0;
+    font-size: 34px;
+    line-height: 1;
+}
+
+.star:hover,
+.star.active {
+    color: #d99b00;
+}
+
+.detail-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    justify-content: center;
+}
+
+.read-pill {
+    min-height: 72px;
+    min-width: 405px;
+    font-size: 46px;
+}
+
+.chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(130px, 1fr));
+    gap: 16px 34px;
+    margin-top: 36px;
+}
+
+.chapter-button {
+    min-height: 112px;
+    border-radius: 18px;
+    background: var(--sage);
+    color: #fff;
+    font-size: 34px;
+    font-weight: 900;
+}
+
+.reader-area {
+    grid-column: 1 / -1;
+    display: grid;
+    place-items: start center;
+}
+
+.viewer-canvas {
+    margin-top: 28px;
+}
+
+.viewer-canvas .comic-item {
+    pointer-events: none;
+}
+
+.profile-page {
+    min-height: calc(100vh - 128px);
+    display: grid;
+    place-items: center;
+    padding: 48px 5vw;
+}
+
+.profile-panel {
+    width: min(1790px, 100%);
+    min-height: 760px;
+    display: grid;
+    grid-template-columns: 1fr 520px;
+    gap: 70px;
+    padding: 80px;
+    border-radius: 36px;
+    background: var(--sage);
+    box-shadow: var(--shadow);
+}
+
+.profile-copy {
+    display: grid;
+    align-content: start;
+    gap: 32px;
+}
+
+.profile-copy h1,
+.password-form h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(42px, 3vw, 58px);
+    font-weight: 900;
+}
+
+.profile-info-row {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    align-items: center;
+    min-height: 94px;
+    padding: 0 28px;
+    border-radius: 18px;
+    background: var(--soft);
+    font-size: clamp(30px, 2.4vw, 48px);
+}
+
+.profile-info-row strong {
+    font-weight: 900;
+}
+
+.password-form {
+    display: grid;
+    gap: 24px;
+    margin-top: 54px;
+}
+
+.profile-visual {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 64px;
+}
+
+.avatar-standin {
+    width: 410px;
+    height: 410px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 50% 28%, #f7f7f7 0 18%, transparent 19%),
+        linear-gradient(115deg, transparent 0 35%, #fff 36% 44%, transparent 45%),
+        radial-gradient(circle at 50% 70%, #111 0 60%, #000 61%);
+    border: 16px solid #000;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+    .topbar,
+    .nav {
+        gap: 18px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .welcome-card,
+    .discover-detail,
+    .profile-panel,
+    .editor-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-about {
+        clip-path: none;
+        min-height: auto;
+        padding: 56px;
+    }
+
+    .design-sidebar {
+        border-radius: 0;
+    }
+
+    .discover-page {
+        grid-template-columns: 1fr;
+        padding: 24px;
+    }
+
+    .chapter-grid {
+        grid-template-columns: repeat(2, minmax(130px, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .brand {
+        font-size: 42px;
+        gap: 14px;
+    }
+
+    .brand-logo {
+        width: 66px;
+        height: 66px;
+    }
+
+    .nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .nav-link {
+        padding: 10px 12px;
+        font-size: 20px;
+    }
+
+    .welcome-card,
+    .profile-panel {
+        min-height: auto;
+    }
+
+    .big-pill-btn {
+        min-width: 0;
+        width: 100%;
+        font-size: 42px;
+    }
+
+    .design-sidebar,
+    .profile-panel {
+        padding: 28px;
+    }
+
+    .template-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .profile-info-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 16px;
+    }
+
+    .avatar-standin {
+        width: 260px;
+        height: 260px;
+    }
+}
